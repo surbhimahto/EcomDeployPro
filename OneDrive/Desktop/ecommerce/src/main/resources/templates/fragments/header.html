@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<!-- Header Fragment -->
+<header th:fragment="header"
+        class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <!-- Logo -->
+        <a th:href="@{/}" class="text-2xl font-bold tracking-wide hover:text-yellow-300 transition">
+            🛒 My Shop
+        </a>
+
+        <!-- Nav / Auth -->
+        <div class="flex items-center space-x-4">
+            <!-- If logged in -->
+            <div sec:authorize="isAuthenticated()" class="flex items-center space-x-4">
+                <span class="hidden sm:inline">Welcome,
+                    <span class="font-semibold text-yellow-300" sec:authentication="name"></span>!
+                </span>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit"
+                            class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg shadow transition">
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+            <!-- If not logged in -->
+            <div sec:authorize="isAnonymous()" class="space-x-2">
+                <a href="/login"
+                   class="px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg shadow transition">Login</a>
+                <a href="/register"
+                   class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 rounded-lg shadow transition">Register</a>
+            </div>
+        </div>
+    </div>
+</header>
+</body>
+</html>

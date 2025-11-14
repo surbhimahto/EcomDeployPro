@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mock Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-6">
+
+<div class="bg-white p-8 rounded shadow-md w-full max-w-md text-center">
+    <h2 class="text-2xl font-bold mb-4">Mock Payment Gateway</h2>
+    <p class="mb-2">Order ID: <span th:text="${orderId}" class="font-semibold"></span></p>
+    <p class="mb-6 text-gray-600">This is a simulation of a real payment gateway.</p>
+
+    <form th:action="@{'/payment/' + ${orderId} + '/success'}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button type="submit"
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 rounded mb-4">
+            Pay Now
+        </button>
+    </form>
+
+    <a href="/orders" class="text-blue-600 hover:underline font-semibold">Cancel</a>
+</div>
+
+</body>
+</html>

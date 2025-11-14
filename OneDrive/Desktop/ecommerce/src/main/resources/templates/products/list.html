@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<!-- Page Title -->
+<h1 class="text-4xl font-extrabold text-center mt-8 mb-12 text-gray-800 tracking-wide">
+    Our Products
+</h1>
+
+<!-- Products Grid -->
+<div class="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    <div th:each="p : ${products}"
+         class="bg-white rounded-xl shadow-md hover:shadow-xl transform hover:-translate-y-2 transition duration-300">
+
+        <!-- Product Image -->
+        <img th:src="@{${p.imageUrl}}" alt="Product Image"
+             class="w-full h-56 object-cover rounded-t-xl">
+
+        <!-- Product Info -->
+        <div class="p-5">
+            <h2 class="text-lg font-bold text-gray-800 mb-2" th:text="${p.name}">Product Name</h2>
+            <p class="text-gray-600 text-sm mb-3 line-clamp-2" th:text="${p.description}">Description</p>
+            <p class="text-blue-600 font-extrabold text-lg mb-4" th:text="'$' + ${p.price}">Price</p>
+
+            <!-- View Button -->
+            <a th:href="@{/products/{id}(id=${p.id})}"
+               class="block text-center bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                View Details
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-gray-300 py-6 mt-16">
+    <div class="container mx-auto text-center text-sm">
+        © 2025 My Shop. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>

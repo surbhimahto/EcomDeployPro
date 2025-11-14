@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Orders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 min-h-screen">
+
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6 text-center">Your Orders</h1>
+
+    <div th:if="${#lists.isEmpty(orders)}" class="text-center text-gray-600">
+        <p>No orders yet.</p>
+        <a href="/products" class="mt-4 inline-block text-blue-600 hover:underline">Continue Shopping</a>
+    </div>
+
+    <div th:each="o : ${orders}" class="bg-white rounded shadow p-6 mb-6">
+        <h3 class="text-xl font-semibold mb-2">
+            Order #<span th:text="${o.id}"></span> -
+            <span th:text="${o.status}" class="capitalize"></span>
+        </h3>
+
+        <ul class="mb-4">
+            <li th:each="item : ${o.items}" class="flex justify-between border-b py-2">
+                <span th:text="${item.product.name}"></span>
+                <span>Qty: <span th:text="${item.quantity}"></span></span>
+            </li>
+        </ul>
+
+        <div th:if="${o.status == 'PENDING'}" class="text-right">
+            <a th:href="@{'/payment/' + ${o.id}}"
+               class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                Pay Now
+            </a>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="/products" class="text-blue-600 hover:underline font-semibold">Continue Shopping</a>
+    </div>
+</div>
+
+</body>
+</html>

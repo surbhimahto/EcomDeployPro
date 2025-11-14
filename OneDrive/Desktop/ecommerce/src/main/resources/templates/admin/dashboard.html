@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+<div class="max-w-7xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Admin Dashboard</h1>
+
+    <a href="/admin/products/add" class="inline-block mb-6 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">
+        Add New Product
+    </a>
+
+    <h2 class="text-2xl font-semibold mb-4">All Products</h2>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white rounded shadow overflow-hidden">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="px-4 py-2 text-left">ID</th>
+                <th class="px-4 py-2 text-left">Name</th>
+                <th class="px-4 py-2 text-left">Price</th>
+                <th class="px-4 py-2 text-left">Stock</th>
+                <th class="px-4 py-2 text-left">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${products}" class="border-b hover:bg-gray-50">
+                <td class="px-4 py-2" th:text="${p.id}"></td>
+                <td class="px-4 py-2" th:text="${p.name}"></td>
+                <td class="px-4 py-2" th:text="${p.price}"></td>
+                <td class="px-4 py-2" th:text="${p.stock}"></td>
+                <td class="px-4 py-2 space-x-2">
+                    <a th:href="@{'/admin/products/edit/' + ${p.id}}" class="text-blue-500 hover:underline">Edit</a>
+                    <a th:href="@{'/admin/products/delete/' + ${p.id}}" class="text-red-500 hover:underline">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-6 flex gap-4">
+        <a href="/admin/orders" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition">
+            Manage Orders
+        </a>
+        <a href="/products" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition">
+            Back to Shop
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

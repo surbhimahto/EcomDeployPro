@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/homepage" class="text-2xl font-bold text-blue-600 hover:text-blue-700 transition">E-Shop</a>
+        <div class="space-x-6">
+            <a href="/products" class="text-gray-700 hover:text-blue-600 transition">Products</a>
+            <a href="/cart" class="text-gray-700 hover:text-blue-600 transition">Cart</a>
+            <a href="/login" class="text-gray-700 hover:text-blue-600 transition">Login</a>
+            <a href="/register" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-20 text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold">Welcome to E-Shop</h1>
+    <p class="mt-4 text-lg md:text-xl">Discover amazing deals on your favorite products</p>
+    <a href="/products" class="mt-6 inline-block px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg shadow hover:bg-gray-100 transition">
+        Shop Now
+    </a>
+</section>
+
+<!-- Products Section -->
+<section class="container mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold text-center mb-10">Featured Products</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div th:each="product : ${products}"
+             class="bg-white rounded-xl shadow hover:shadow-xl transition transform hover:-translate-y-2">
+            <img th:src="@{${product.imageUrl}}" alt="Product Image"
+                 class="w-full h-56 object-cover rounded-t-xl">
+            <div class="p-5">
+                <h3 class="font-bold text-lg mb-2" th:text="${product.name}">Product Name</h3>
+                <p class="text-gray-600 text-sm mb-3 line-clamp-3" th:text="${product.description}">Description</p>
+                <p class="text-blue-600 font-bold text-lg mb-4" th:text="'$' + ${product.price}">Price</p>
+                <a th:href="@{'/products/' + ${product.id}}"
+                   class="w-full block text-center bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-gray-300 py-6 mt-12">
+    <div class="container mx-auto text-center">
+        <p>&copy; 2025 E-Shop. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
